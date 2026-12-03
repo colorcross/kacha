@@ -2510,7 +2510,9 @@ await test("font routing scans, authorizes, resolves and previews a real local f
     match.status === 0 ? match.stdout.trim() : null,
     "/System/Library/Fonts/Supplemental/Arial.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-  ].filter(Boolean);
+  ].filter((candidate) => candidate && /\.(ttf|otf)$/i.test(candidate));
+  // fc-match may resolve to a font collection (macOS: PingFang.ttc), which the
+  // registry scanner does not index; the routing tests need a single-face file.
   const sourceFont = commonFonts.find((candidate) => fs.existsSync(candidate));
   if (!sourceFont) throw new Error("no real system font available for routing test");
   const fontDirectory = path.join(temporary, "fonts");
@@ -2644,7 +2646,9 @@ await test("local production studio compiles an auditable project with verified 
     match.status === 0 ? match.stdout.trim() : null,
     "/System/Library/Fonts/Supplemental/Arial.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-  ].filter(Boolean).find((candidate) => fs.existsSync(candidate));
+  ].filter((candidate) => candidate && /\.(ttf|otf)$/i.test(candidate))
+    .find((candidate) => fs.existsSync(candidate));
+  // Same as the font routing test: skip font collections the scanner does not index.
   if (!sourceFont) throw new Error("no real system font available for studio test");
   const fontDirectory = path.join(temporary, "studio-fonts");
   fs.mkdirSync(fontDirectory);

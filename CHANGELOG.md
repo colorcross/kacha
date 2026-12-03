@@ -4,6 +4,7 @@
 
 - 入口 description 写明适用范围（已有咔嚓工程、可恢复工程与质检门禁、dahui-ai 生产包）和交给 knife 的情况（不建咔嚓工程的快速处理、点名用剪映等现成软件、云端会话）。
 - 入口新增“与快刀手（knife）的分工”：以 `.kacha/project-state.json` 或 `project-manifest.json` 判断已有咔嚓工程；同一条片只保留一个主工程，knife 或外部工具的片段按创作 skill 回收合同作为候选接入。
+- 测试：字体路由和工作台字体两项测试改为只选单字体文件（`.ttf`/`.otf`）。macOS 的 `fc-match` 现在会把 sans-serif 解析成 `PingFang.ttc`，字体集合不在扫描器支持范围内，原测试因此在本机得到空记录而失败。
 
 ## 未发布 · 2026-10-24 深度审查修复
 
